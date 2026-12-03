@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Парламент школы имени Токтогула Сатылганова</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Old+Turkic&family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#b3261e;--gold:#e8b230;--ink:#2b1a12;--sand:#f6ecd9;--card:#fffaf0;--blue:#1d3f6e;--line:#d9c29a;--txt:#2b1a12;--bg:#f6ecd9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f3e6cc;--sand:#1c120d;--card:#2a1b14;--line:#5a4128;--txt:#f3e6cc;--bg:#1c120d}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Nunito,system-ui,sans-serif;line-height:1.65}
+.orn{height:26px;background:
+ conic-gradient(from 45deg at 50% 50%,var(--red) 25%,var(--gold) 0 50%,var(--red) 0 75%,var(--gold) 0) 0 0/26px 26px;border-block:4px solid var(--ink)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--red);display:flex;gap:4px;overflow-x:auto;padding:8px 10px;box-shadow:0 3px 10px #0004}
+nav a{color:#fff;text-decoration:none;padding:6px 14px;border-radius:20px;white-space:nowrap;font-weight:800;font-size:.95rem;transition:.3s}
+nav a:hover{background:var(--gold);color:#2b1a12;transform:translateY(-2px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--red);z-index:30}
+.hero{position:relative;text-align:center;padding:60px 16px 70px;color:#fff;overflow:hidden;
+ background:radial-gradient(circle at 50% 30%,#d33a2c,#7d1510 70%)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.12;background:repeating-linear-gradient(45deg,#fff 0 2px,transparent 2px 22px),repeating-linear-gradient(-45deg,#fff 0 2px,transparent 2px 22px)}
+.tunduk{width:150px;height:150px;animation:spin 60s linear infinite;position:relative}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rune{font-family:'Noto Sans Old Turkic',serif;font-size:clamp(3rem,15vw,7.5rem);color:var(--gold);letter-spacing:.08em;margin:8px 0 0;text-shadow:0 4px 0 #5a0f0b,0 0 30px #e8b23088;animation:glow 3s ease-in-out infinite alternate;position:relative}
+@keyframes glow{from{text-shadow:0 4px 0 #5a0f0b,0 0 10px #e8b23055}to{text-shadow:0 4px 0 #5a0f0b,0 0 40px #e8b230cc}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,6vw,3rem);margin:0;letter-spacing:.3em;position:relative}
+.hero p{max-width:640px;margin:14px auto 22px;position:relative;font-size:1.1rem}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--gold);color:#2b1a12;font:800 1rem Nunito,sans-serif;padding:12px 26px;border-radius:30px;box-shadow:0 4px 0 #9a7413;transition:.2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 7px 0 #9a7413}
+section{max-width:1000px;margin:0 auto;padding:56px 18px}
+h2{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,5vw,2.5rem);text-align:center;margin:0 0 8px;color:var(--red)}
+h2+.sub{text-align:center;margin:0 0 30px}
+h2::after{content:"❖ ❖ ❖";display:block;color:var(--gold);font-size:1rem;letter-spacing:.5em;margin-top:6px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:20px;position:relative;box-shadow:0 6px 18px #0002;transition:.35s}
+.card:hover{transform:translateY(-6px) rotate(-.6deg);border-color:var(--red)}
+.card::before{content:"";position:absolute;inset:6px;border:1px dashed var(--line);border-radius:11px;pointer-events:none}
+.min{text-align:center}
+.ico{font-size:2.4rem;display:block}
+.min h3{margin:6px 0 2px;color:var(--red);font-family:'Playfair Display',serif}
+.min small{display:block;opacity:.7;margin-bottom:10px}
+input,textarea,select{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--txt);font:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--red)}
+.pres{grid-column:1/-1;background:linear-gradient(135deg,#fff3cf,#f6d98b);color:#2b1a12}
+.pres input{background:#fffaf0;color:#2b1a12}
+.bio{background:var(--card);border-left:8px solid var(--red);border-radius:14px;padding:24px;margin-bottom:18px}
+.bio h3{margin-top:0;color:var(--blue);font-family:'Playfair Display',serif}
+.bio blockquote{margin:14px 0;padding:10px 18px;border-left:4px solid var(--gold);font-style:italic;background:#e8b23022}
+.time{border-left:3px solid var(--gold);margin-left:10px;padding-left:20px}
+.time div{position:relative;margin-bottom:16px}.time div::before{content:"◆";position:absolute;left:-30px;color:var(--red)}
+.news .tag{display:inline-block;background:var(--red);color:#fff;border-radius:20px;padding:2px 12px;font-size:.8rem;font-weight:800}
+.news h3{margin:8px 0;font-family:'Playfair Display',serif}
+.news li{margin:3px 0}
+.news.big{grid-column:1/-1;border-color:var(--gold)}
+footer{background:var(--ink);color:#f3e6cc;text-align:center;padding:30px 16px}
+footer{background:#2b1a12;color:#f3e6cc}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.open{display:flex}
+.box{background:var(--card);border:4px double var(--red);border-radius:18px;width:min(520px,100%);padding:24px;max-height:90vh;overflow:auto;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+.box label{display:block;margin:10px 0 4px;font-weight:800}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.x{float:right;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--txt)}
+#msg{margin-top:10px;font-weight:800;color:var(--red)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+ <a href="#top">Главная</a><a href="#gov">Парламент</a><a href="#news">Новости</a><a href="#toktogul">Токтогул Сатылганов</a><a href="#write">Написать</a>
+</nav>
+
+<header class="hero" id="top">
+ <svg class="tunduk" viewBox="0 0 100 100" aria-hidden="true">
+  <circle cx="50" cy="50" r="46" fill="none" stroke="#e8b230" stroke-width="3"/>
+  <circle cx="50" cy="50" r="12" fill="none" stroke="#e8b230" stroke-width="2"/>
+  <g stroke="#e8b230" stroke-width="2.4" fill="none">
+   <path id="a" d="M50 4 Q38 28 50 50 Q62 28 50 4"/>
+   <use href="#a" transform="rotate(60 50 50)"/><use href="#a" transform="rotate(120 50 50)"/>
+   <use href="#a" transform="rotate(180 50 50)"/><use href="#a" transform="rotate(240 50 50)"/><use href="#a" transform="rotate(300 50 50)"/>
+  </g>
+ </svg>
+ <div class="rune" aria-label="Парламент">𐰯𐰺𐰞𐰢𐰣𐱅</div>
+ <h1>ПАРЛАМЕНТ</h1>
+ <p>Школьный парламент имени Токтогула Сатылганова — голос учеников, дела учеников, будущее учеников.</p>
+ <a class="btn" href="#write">✍ Написать парламенту</a>
+</header>
+<div class="orn"></div>
+
+<section id="gov">
+ <h2 class="rv">Парламент школы</h2>
+ <p class="sub rv">Те, кого выбрали ученики нашей школы</p>
+ <div class="grid" id="ministers"></div>
+</section>
+<div class="orn"></div>
+
+<section id="news">
+ <h2 class="rv">Новости школы</h2>
+ <p class="sub rv">В нашей школе открылись кружки и инновационные исследования!</p>
+ <div class="grid">
+  <article class="card news big rv"><span class="tag">ГЛАВНОЕ</span>
+   <h3>Открыто 4 новых клуба!</h3>
+   <p>В школе имени Токтогула Сатылганова начали работу клубы по интересам и инновационные исследования. Выбирай своё направление — «Исследуй. Открывай. Создавай!»</p></article>
+  <article class="card news rv"><span class="tag">🌿 Наука</span><h3>Ботанический клуб</h3>
+   <p><b>Химия + Биология</b></p><p>Исследуй. Открывай. Создавай!</p><p><i>Для тех, кто хочет понять жизнь наукой!</i></p></article>
+  <article class="card news rv"><span class="tag">🎨 Творчество</span><h3>Клуб Искусства</h3>
+   <ul><li>♟ Шахматы</li><li>💃 Танцы</li><li>🖍 Раскраска</li></ul><p>Твори. Двигайся. Развивайся!</p><p><i>Для тех, кто ценит красоту, логику и движение!</i></p></article>
+  <article class="card news rv"><span class="tag">💻 Технологии</span><h3>Клуб SNO</h3>
+   <ul><li>Информатика</li><li>Физика</li><li>Алгебра</li><li>Геометрия</li></ul><p>Думай. Решай. Создавай будущее!</p><p><i>Для тех, кто любит технологии и точные науки!</i></p></article>
+  <article class="card news rv"><span class="tag">🏆 Спорт</span><h3>Спортивный клуб</h3>
+   <ul><li>Волейбол</li><li>Футбол</li><li>Баскетбол</li><li>Теннис</li><li>и другие виды спорта</li></ul><p>Двигайся. Побеждай. Будь сильным!</p><p><i>Для тех, кто выбирает активный образ жизни!</i></p></article>
+ </div>
+</section>
+<div class="orn"></div>
+
+<section id="toktogul">
+ <h2 class="rv">Токтогул Сатылганов</h2>
+ <p class="sub rv">Великий акын и комузист — человек, чьё имя носит наша школа</p>
+ <div class="bio rv"><h3>Кто он?</h3>
+  <p>Токтогул Сатылганов (1864–1933) — выдающийся кыргызский акын-импровизатор, певец, комузист и народный мудрец. Он родился в горной долине Кетмен-Тёбё на юге Кыргызстана в бедной семье. Его песни и стихи рассказывали о правде, справедливости и жизни простых людей.</p>
+  <blockquote>Слово акына — как стрела: оно летит далеко и остаётся в сердцах народа.</blockquote></div>
+ <div class="bio rv"><h3>Путь жизни</h3>
+  <div class="time">
+   <div><b>1864</b> — рождение в Кетмен-Тёбё; с детства тянется к песне и комузу.</div>
+   <div><b>Юность</b> — учится у народных акынов, становится известным импровизатором.</div>
+   <div><b>1898</b> — несправедливо обвинён властями, отправлен в ссылку в Сибирь.</div>
+   <div><b>1905</b> — возвращается на родину; его песни звучат ещё сильнее.</div>
+   <div><b>Зрелые годы</b> — воспевает новую жизнь, дружбу и труд, учит молодёжь.</div>
+   <div><b>1933</b> — уходит из жизни, оставив огромное наследие.</div></div></div>
+ <div class="bio rv"><h3>Почему это важно для нас</h3>
+  <p>Токтогул — символ мужества, честного слова и любви к народу. Его именем названы школы, улицы и знаменитое Токтогульское водохранилище. Школьный парламент работает в духе акына: слушать каждого, говорить правду и заботиться о своих.</p>
+  <p><small>Совет: дополните страницу фактами из школьного музея и уроков литературы.</small></p></div>
+</section>
+<div class="orn"></div>
+
+<section id="write">
+ <h2 class="rv">Письмо в парламент</h2>
+ <p class="sub rv">Есть идея, жалоба или предложение? Напиши — мы прочитаем!</p>
+ <div style="text-align:center" class="rv"><button class="btn" id="open">✉ Открыть окно письма</button></div>
+</section>
+
+<footer><div class="rune" style="font-size:2rem;color:var(--gold);font-family:'Noto Sans Old Turkic',serif">𐰯𐰺𐰞𐰢𐰣𐱅</div>
+ <p>© 2026 Парламент школы имени Токтогула Сатылганова</p></footer>
+
+<button class="btn fab" id="fab">✉ Написать</button>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+ <div class="box">
+  <button class="x" id="close" aria-label="Закрыть">×</button>
+  <h2 style="font-size:1.6rem">Письмо парламенту</h2>
+  <label for="n">Твоё имя и класс</label><input id="n" maxlength="60" placeholder="Например: Айбек, 8Б">
+  <label for="t">Кому</label>
+  <select id="t"><option>Президент</option><option>Премьер-министр</option><option>Билим министр</option><option>Ички иштер министр</option><option>Маданият министр</option><option>Тазалык министр</option><option>Кыздар кеңеши</option><option>Китеп сектору</option><option>Спорт сектору</option></select>
+  <label for="m">Сообщение</label><textarea id="m" rows="5" maxlength="800" placeholder="Напиши своё предложение..."></textarea>
+  <p style="text-align:center"><button class="btn" id="send">Отправить 🚀</button></p>
+  <div id="msg"></div>
+ </div>
+</div>
+
+<script>
+const roles=[
+ ["pres","👑","Президент","Дөөлөт башчысы","Кабылов Баяман"],
+ ["pm","🏛","Премьер-министр","Өкмөт башчысы","Сакиев Арсен"],
+ ["edu","📚","Билим министр","Министр образования","Орозалиева Зафира"],
+ ["inner","🛡","Ички иштер министр","Министр внутренних дел","Ормонов Актилек"],
+ ["cult","🎭","Маданият министр","Министр культуры","Каланбаева Раяна"],
+ ["health","🌿","Тазалык министр","Министр чистоты и здоровья","Амина"],
+ ["girls","🌸","Кыздар кеңеши","Совет девушек","Маманова Эленора"],
+ ["book","📖","Китеп сектору","Книжный сектор","Нурия"],
+ ["sport","🏅","Спорт сектору","Спортивный сектор","Бекболсун"]];
+const box=document.getElementById("ministers");
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||"";localStorage.setItem(k,v)}catch(e){return ""}}
+roles.forEach(r=>{
+ const d=document.createElement("div");d.className="card min rv"+(r[0]=="pres"?" pres":"");
+ const ic=document.createElement("span");ic.className="ico";ic.textContent=r[1];
+ const h=document.createElement("h3");h.textContent=r[2];
+ const s=document.createElement("small");s.textContent=r[3];
+ const i=document.createElement("div");i.textContent=r[4];
+ i.style.cssText="font-weight:800;font-size:1.2rem;padding:10px;border-top:2px dashed var(--line);margin-top:6px";
+ d.append(ic,h,s,i);box.append(d);
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+const modal=document.getElementById("modal"),msg=document.getElementById("msg");
+const open=()=>{modal.classList.add("open");msg.textContent=""};
+document.getElementById("open").onclick=open;document.getElementById("fab").onclick=open;
+document.getElementById("close").onclick=()=>modal.classList.remove("open");
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove("open")};
+document.getElementById("send").onclick=async()=>{
+ const n=document.getElementById("n").value.trim(),t=document.getElementById("t").value,m=document.getElementById("m").value.trim();
+ if(!n||!m){msg.textContent="Заполни имя и сообщение.";return}
+ const rec={name:n,to:t,text:m,at:new Date().toISOString()};
+ try{
+  const db=await claude.use("db");
+  if(!db)throw new Error("nodb");
+  await db.collection("messages").doc("m"+Date.now()+Math.floor(Math.random()*1e4)).set(rec);
+  msg.textContent="✅ Отправлено! Спасибо, парламент прочитает твоё письмо.";
+  document.getElementById("m").value="";
+ }catch(e){
+  msg.textContent="⚠ Не удалось отправить: войди в аккаунт claude.ai и попробуй ещё раз.";
+ }
+};
+</script>
+</body>
+</html>
