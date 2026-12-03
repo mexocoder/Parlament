@@ -197,7 +197,7 @@ document.getElementById("send").onclick=async()=>{
   const db=await claude.use("db");
   if(!db)throw new Error("nodb");
   await db.collection("messages").doc("m"+Date.now()+Math.floor(Math.random()*1e4)).set(rec);
-  msg.textContent="✅ Отправлено! Спасибо, парламент прочитает твоё письмо.";
+  msg.textContent="✅ Отправлено!!! Спасибо, парламент прочитает твоё письмо.";
   document.getElementById("m").value="";
  }catch(e){
   msg.textContent="⚠ Не удалось отправить: войди в аккаунт claude.ai и попробуй ещё раз.";
